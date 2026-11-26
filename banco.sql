@@ -47,4 +47,5 @@ ON DELETE SET NULL
 
 CREATE INDEX idx_historico_usuario_data
 ON hsitorico_login (id_usuario, data_hora);
+()
   
