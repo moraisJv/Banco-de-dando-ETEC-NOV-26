@@ -48,4 +48,38 @@ ON DELETE SET NULL
 CREATE INDEX idx_historico_usuario_data
 ON hsitorico_login (id_usuario, data_hora);
 ()
-  
+
+CREATE TABLE tokens_recuperacao (
+id_token INT UNSIGNED NOT NULL AUTO_INCREMENT,
+id_usuario INT UNSIGNED NOT NULL,
+token_hash CHAR(64) NOT NULL,
+expira_em DATETIME NOT NULL,
+usado BOOLEAN NOT NULL DEFAULT FALSE,
+criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+CONSTRAINT pk_tokens PRIMARY KEY (id_token),
+CONSTRAINT uq_tokens_hash UNIQUE (token_hash),
+CONSTRAINT fk_tokens_usuarios FOREIGN KEY (id_usuario)
+REFERENCES usuarios (id_usuario)
+ON DELETE CASCADE
+) ENGINE = InnoDB;
+
+-- Passo 7 - Ajuste com ALTER TABLE
+ALTER TABLE usuarios
+ADD COLUMN telefone VARCHAR(20) NULL AFTER email;
+
+-- Verificação e Dados de Teste
+SHOW TABLES;
+
+DESCRIBE usuarios;
+SHOW CREATE TABLE usuarios;
+
+INSERT INTO perfis (nome, descricao) VALUES
+('admin', 'Acesso total'),
+('usuario', 'Acesso comum');
+
+INSERT INTO usuarios (id_perfil, nome, email, senha_hash) VALUES
+(1, 'Ana Souza', 'ana@escola.com', '$2y$10$e0MYzXyjpJS7Pd0RVvHwHeFX4Fh3v0Ztk1v5mU5u3qYp1K1QkG6aC');
+
+SELECT id_usuario, nome, senha_hash, ativo, bloqueado_ate
+FROM usuarios
+WHERE email = 'ana@escola.com';
