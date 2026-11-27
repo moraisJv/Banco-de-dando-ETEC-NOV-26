@@ -63,11 +63,11 @@ REFERENCES usuarios (id_usuario)
 ON DELETE CASCADE
 ) ENGINE = InnoDB;
 
--- Passo 7 - Ajuste com ALTER TABLE
+
 ALTER TABLE usuarios
 ADD COLUMN telefone VARCHAR(20) NULL AFTER email;
 
--- Verificação e Dados de Teste
+
 SHOW TABLES;
 
 DESCRIBE usuarios;
