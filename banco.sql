@@ -8,7 +8,8 @@ nome      VARCHAR (30) NOT NULL,
 descricao  VARCHAR(150),
 CONSTRAINT pk_perfis PRIMARY KEY (id_perfil),
 CONSTRAINT uq_perfis_nome UNIQUE (nome)
-) ENGINE = INNOdb;
+) 
+ENGINE = INNOdb;
 
 CREATE TABLE usuarios (
 id_usuario INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -29,7 +30,8 @@ REFERENCES perfis (id_perfil)
 ON UPDATE CASCADE 
 ON DELETE RESTRICT,
 CONSTRAINT ck_usuarios_tentativas CHECK (tentativas_falhas <= 10)
-) ENGINE = InnoDB;
+)
+ENGINE = InnoDB;
 
 CREATE TABLE historico_login (
 id_historico BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -43,7 +45,8 @@ CONSTRAINT pk_historico_login PRIMARY KEY (id_historico),
 CONSTRAINT fk_historico_usuarios FOREIGN KEY (id_usuario)
 REFERENCES usuarios (id_usuario)
 ON DELETE SET NULL
-) ENGINE = innoDB;
+) 
+ENGINE = innoDB;
 
 CREATE INDEX idx_historico_usuario_data
 ON hsitorico_login (id_usuario, data_hora);
@@ -61,7 +64,8 @@ CONSTRAINT uq_tokens_hash UNIQUE (token_hash),
 CONSTRAINT fk_tokens_usuarios FOREIGN KEY (id_usuario)
 REFERENCES usuarios (id_usuario)
 ON DELETE CASCADE
-) ENGINE = InnoDB;
+) 
+ENGINE = InnoDB;
 
 
 ALTER TABLE usuarios
