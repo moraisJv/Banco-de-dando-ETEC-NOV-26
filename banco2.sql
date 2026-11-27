@@ -31,8 +31,11 @@ id_token INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, id_usuário INT UNSIG
 ) ENGINE = InnoDB;
 ALTER TABLE usuario
 ADD COLUMN telefone VARCHAR(20) NULL AFTER email;
+
 SHOW TABLES;
+
 DESCRIBE usuario;
+
 SHOW CREATE TABLE usuario;
 INSERT INTO perfiL (nome, descricao) VALUES
   
